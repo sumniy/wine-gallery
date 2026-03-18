@@ -3,8 +3,15 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Top Wines from Screenshot – English names, varieties, regions, and images (offline)</title>
+<meta content="width=device-width, initial-scale=1, maximum-scale=5" name="viewport"/>
+<title>Wine Gallery – Top 43 Wines from James Suckling 2025</title>
+<meta name="description" content="James Suckling Top 100 World Wines 2025에서 엄선한 43개 와인 갤러리. 타입, 국가, 품종별 필터링 지원."/>
+<meta property="og:title" content="Wine Gallery – Top 43 Wines 2025"/>
+<meta property="og:description" content="James Suckling Top 100에서 엄선한 43개 와인을 한눈에. 필터와 검색으로 빠르게 탐색하세요."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://sumniy.github.io/wine-gallery/"/>
+<meta name="theme-color" content="#6f1d1b"/>
+<link rel="canonical" href="https://sumniy.github.io/wine-gallery/"/>
 <style>
 
   :root {
@@ -2032,30 +2039,20 @@
     }
   });
 
+  // Connect menuBtn (hamburger) to the drawer open/close
+  const menuBtn = document.getElementById('menuBtn');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      if (document.body.classList.contains('filters-open')) {
+        closeDrawer();
+      } else {
+        openDrawer();
+      }
+    });
+  }
+
   updateChipStates();
   applyFilters();
 
-</script><script>
-document.addEventListener("DOMContentLoaded", function(){
-  const btn = document.getElementById("menuBtn");
-  const drawer = document.getElementById("filterDrawer");
-
-  if(!btn || !drawer){
-    console.log("menu or drawer missing");
-    return;
-  }
-
-  btn.addEventListener("click", function(e){
-    e.stopPropagation();
-    drawer.classList.toggle("open");
-  });
-
-  // close when clicking outside
-  document.addEventListener("click", function(e){
-    if(!drawer.contains(e.target) && e.target !== btn){
-      drawer.classList.remove("open");
-    }
-  });
-});
 </script></body>
 </html>
